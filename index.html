@@ -737,6 +737,48 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FF; color: 
 .label-pill.green { background: var(--green-light); color: var(--green-dark); }
 .label-pill.amber { background: var(--amber-light); color: var(--amber-dark); }
 .label-pill.gray { background: var(--surface4); color: var(--text2); }
+
+/* ── Responsive: Tablet & Mobile ── */
+@media (max-width: 768px) {
+  .container { padding: 24px 16px; }
+  .hero-banner { padding: 36px 24px; }
+  .hero-banner h1 { font-size: 26px; }
+  .hero-banner .cta-row { flex-direction: column; align-items: stretch; }
+  .hero-banner .cta-row button { width: 100%; text-align: center; }
+  .hero-light { flex-direction: column; padding: 32px 24px; text-align: center; }
+  .hero-light .text-side p { max-width: 100%; }
+  .hero-light .stat-box { min-width: unset; width: 100%; }
+  .pricing-spotlight { flex-direction: column; text-align: center; padding: 24px; }
+  .pricing-spotlight .ps-price { text-align: center; width: 100%; }
+  .pricing-spotlight .ps-price button { width: 100%; }
+  .pricing-spotlight .ps-info .ps-features { justify-content: center; flex-wrap: wrap; }
+  .feature-row { flex-direction: column; text-align: center; padding: 24px; }
+  .feature-row .feature-visual { width: 80px; height: 80px; }
+}
+
+@media (max-width: 480px) {
+  .container { padding: 16px 12px; }
+  .hero-banner { padding: 28px 20px; border-radius: 16px; }
+  .hero-banner h1 { font-size: 22px; }
+  .hero-banner p { font-size: 13px; }
+  .hero-light { padding: 24px 16px; }
+  .hero-light .text-side h1 { font-size: 22px; }
+  .case-card .body .result-row { flex-direction: column; gap: 8px; }
+  div[style*="grid-template-columns: 1fr 1fr"] { grid-template-columns: 1fr !important; }
+  .stat-callout { padding: 16px; }
+  .pricing-spotlight { padding: 20px; }
+  .pricing-spotlight .ps-price .amount { font-size: 26px; }
+  .pull-quote .quote-text { font-size: 15px; }
+  .pull-quote .quote-stat { font-size: 24px; }
+  .timeline-step .step-body .step-title { font-size: 13px; }
+  .email-preview .email-body { padding: 16px; }
+  .email-preview .email-header { flex-direction: column; text-align: center; gap: 4px; }
+  .notif-card { flex-direction: column; align-items: stretch; text-align: left; }
+  .hero-light .btn-filled { width: 100%; text-align: center; }
+  .section-title { font-size: 11px; }
+}
+
+body { overflow-x: hidden; }
 </style>
 </head>
 <body>
