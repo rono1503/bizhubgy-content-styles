@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BizHubGY — Content Style Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0,0" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FF; color: #1A1B22; }
+
+:root {
+  --primary: #2C4D90;
+  --primary-light: #D9E2FF;
+  --primary-dark: #001A41;
+  --surface: #F8F9FF;
+  --surface3: #ECEEF4;
+  --surface4: #E6E8EE;
+  --text: #1A1B22;
+  --text2: #44464F;
+  --text3: #74777F;
+  --border: #E1E2E8;
+  --green: #059669;
+  --green-light: #D1FAE5;
+  --green-dark: #065F46;
+  --amber: #D97706;
+  --amber-light: #FEF3C7;
+  --amber-dark: #92400E;
+  --red: #DC2626;
+  --red-light: #FEE2E2;
+  --red-dark: #991B1B;
+  --plum: #74546F;
+  --plum-light: #F3E8F2;
+}
+
+.icon { font-size: 22px; line-height: 1; }
+.icon-sm { font-size: 18px; line-height: 1; }
+.icon-xs { font-size: 14px; line-height: 1; }
+
+.container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+.demo-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+/* ── Hero Banner ── */
+.hero-banner {
+  background: linear-gradient(135deg, var(--primary) 0%, #1a3a6a 100%);
+  border-radius: 20px;
+  padding: 48px 40px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  top: -60%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-banner .label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+.hero-banner h1 {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  max-width: 500px;
+}
+.hero-banner p {
+  font-size: 15px;
+  opacity: 0.85;
+  margin-top: 10px;
+  line-height: 1.5;
+  max-width: 420px;
+}
+.hero-banner .cta-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+  align-items: center;
+}
+.hero-banner .btn-filled {
+  background: white;
+  color: var(--primary);
+  border: none;
+  padding: 10px 28px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.hero-banner .btn-outlined {
+  background: transparent;
+  color: white;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  padding: 10px 28px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ── Hero Variant B (light) ── */
+.hero-light {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 48px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+.hero-light .text-side h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  line-height: 1.25;
+}
+.hero-light .text-side .highlight {
+  color: var(--primary);
+}
+.hero-light .text-side p {
+  font-size: 14px;
+  color: var(--text2);
+  margin-top: 10px;
+  line-height: 1.6;
+  max-width: 400px;
+}
+.hero-light .stat-box {
+  background: var(--primary-light);
+  border-radius: 16px;
+  padding: 24px 28px;
+  text-align: center;
+  min-width: 180px;
+}
+.hero-light .stat-box .number {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+.hero-light .stat-box .label {
+  font-size: 12px;
+  color: var(--primary-dark);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* ── Case Study Card ── */
+.case-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.case-card .preview {
+  height: 160px;
+  background: linear-gradient(135deg, var(--primary-light) 0%, #e8edff 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+}
+.case-card .preview .badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--primary);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.case-card .body {
+  padding: 20px;
+}
+.case-card .body .industry {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.case-card .body h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.3;
+}
+.case-card .body .result-row {
+  display: flex;
+  gap: 16px;
+  margin: 14px 0;
+}
+.case-card .body .result-item {
+  flex: 1;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+.case-card .body .result-item .num {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1;
+}
+.case-card .body .result-item .desc {
+  font-size: 11px;
+  color: var(--text2);
+  margin-top: 2px;
+}
+.case-card .body p {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.case-card .body .author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.case-card .body .author .avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+.case-card .body .author .name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.case-card .body .author .role {
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* ── KPI / Stat Callout ── */
+.stat-callout {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.stat-callout .stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.stat-callout .stat-body {
+  flex: 1;
+}
+.stat-callout .stat-body .big-number {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+.stat-callout .stat-body .stat-label {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 2px;
+}
+.stat-callout .stat-body .stat-trend {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.stat-callout .stat-body .stat-trend.up { color: var(--green); }
+.stat-callout .stat-body .stat-trend.down { color: var(--red); }
+
+.stat-callout.plum-variant .stat-icon { background: var(--plum-light); color: var(--plum); }
+
+/* ── Progress Bar ── */
+.progress-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.progress-card .prog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.progress-card .prog-header .prog-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.progress-card .prog-header .prog-pct {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary);
+}
+.progress-bar {
+  height: 8px;
+  background: var(--surface4);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-bar .fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+.progress-bar .fill.blue { background: var(--primary); }
+.progress-bar .fill.green { background: var(--green); }
+.progress-bar .fill.amber { background: var(--amber); }
+.progress-bar .fill.plum { background: var(--plum); }
+.progress-card .prog-sub {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 6px;
+}
+
+/* ── Timeline Stepper ── */
+.timeline-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.timeline-step {
+  display: flex;
+  gap: 14px;
+}
+.timeline-step .step-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.timeline-step .step-icon .dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.timeline-step .step-icon .dot.blue { background: var(--primary); }
+.timeline-step .step-icon .dot.green { background: var(--green); }
+.timeline-step .step-icon .dot.amber { background: var(--amber); }
+.timeline-step .step-icon .dot.gray { background: var(--text3); }
+.timeline-step .step-icon .line {
+  width: 2px;
+  flex: 1;
+  background: var(--border);
+  min-height: 20px;
+}
+.timeline-step .step-body { padding-bottom: 20px; flex: 1; }
+.timeline-step .step-body .step-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.timeline-step .step-body .step-desc {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 2px;
+  line-height: 1.5;
+}
+.timeline-step .step-body .step-time {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 4px;
+}
+.timeline-step:last-child .step-icon .line { display: none; }
+.timeline-step:last-child .step-body { padding-bottom: 0; }
+
+/* ── Pull Quote ── */
+.pull-quote {
+  background: var(--surface);
+  border-left: 4px solid var(--primary);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+}
+.pull-quote .quote-text {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+  letter-spacing: -0.2px;
+}
+.pull-quote .quote-stat {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.1;
+  margin-top: 8px;
+}
+.pull-quote .quote-source {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 6px;
+}
+
+/* ── Feature Row (alternating) ── */
+.feature-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+}
+.feature-row .feature-visual {
+  width: 120px;
+  height: 120px;
+  border-radius: 16px;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.feature-row .feature-text { flex: 1; }
+.feature-row .feature-text .feat-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.feature-row .feature-text h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+}
+.feature-row .feature-text p {
+  font-size: 13px;
+  color: var(--text2);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.feature-row .feature-text .feat-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
+/* ── Pricing Highlight (single tier) ── */
+.pricing-spotlight {
+  background: linear-gradient(135deg, var(--primary-light), #e8edff);
+  border: 2px solid var(--primary);
+  border-radius: 20px;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.pricing-spotlight .ps-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  background: var(--primary);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 999px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+.pricing-spotlight .ps-info h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.pricing-spotlight .ps-info .ps-features {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.pricing-spotlight .ps-info .ps-features span {
+  font-size: 12px;
+  color: var(--text2);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.pricing-spotlight .ps-info .ps-features span .check {
+  color: var(--green);
+}
+.pricing-spotlight .ps-price {
+  text-align: right;
+}
+.pricing-spotlight .ps-price .amount {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+}
+.pricing-spotlight .ps-price .period {
+  font-size: 12px;
+  color: var(--text2);
+}
+.pricing-spotlight .ps-price button {
+  margin-top: 8px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 24px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ── Notification Card ── */
+.notif-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.notif-card .notif-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  flex-shrink: 0;
+  font-size: 18px;
+}
+.notif-card .notif-body { flex: 1; }
+.notif-card .notif-body .notif-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+.notif-card .notif-body .notif-header .notif-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--primary);
+}
+.notif-card .notif-body .notif-header .notif-time {
+  font-size: 11px;
+  color: var(--text3);
+}
+.notif-card .notif-body .notif-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.4;
+}
+.notif-card .notif-body .notif-text strong { color: var(--text); }
+
+/* ── Email Preview ── */
+.email-preview {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.email-preview .email-header {
+  background: var(--primary);
+  color: white;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.email-preview .email-header .email-label {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+}
+.email-preview .email-header .email-subject {
+  font-size: 14px;
+  font-weight: 600;
+}
+.email-preview .email-body {
+  padding: 20px;
+}
+.email-preview .email-body .email-greeting {
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.email-preview .email-body .email-content {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.email-preview .email-body .email-cta {
+  display: inline-block;
+  margin-top: 14px;
+  background: var(--primary);
+  color: white;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.label-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.label-pill {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.label-pill.blue { background: var(--primary); color: white; }
+.label-pill.plum { background: var(--plum); color: white; }
+.label-pill.green { background: var(--green-light); color: var(--green-dark); }
+.label-pill.amber { background: var(--amber-light); color: var(--amber-dark); }
+.label-pill.gray { background: var(--surface4); color: var(--text2); }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- SECTION: Hero Variants -->
+  <div class="section-title">Hero Banner Variants</div>
+  <div class="demo-grid">
+    <div class="hero-banner">
+      <div class="label">🇬🇾 For Guyanese SMEs</div>
+      <h1>Your entire back office.<br>One streamlined workspace.</h1>
+      <p>Tender leads, compliance deadlines, document vault and business services — together in one place, built for local businesses.</p>
+      <div class="cta-row">
+        <button class="btn-filled">Start free →</button>
+        <button class="btn-outlined">See what's inside</button>
+      </div>
+    </div>
+
+    <div class="hero-light">
+      <div class="text-side">
+        <h1>Track every dollar<br>from <span class="highlight">pickup to deposit</span></h1>
+        <p>Hash-linked chain of custody with GPS, seal verification, and real-time reconciliation. Trusted by cash transport companies across Guyana.</p>
+        <div class="cta-row" style="margin-top: 20px;">
+          <button class="btn-filled" style="background: var(--primary); color: white;">Try CashTrack →</button>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="number">G$0</div>
+        <div class="label">variance on 1,200+ deposits</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: Case Study -->
+  <div class="section-title">Case Study Cards</div>
+  <div class="demo-grid">
+    <div class="case-card">
+      <div class="preview">
+        <span class="badge">Case study</span>
+        <span class="icon">store</span>
+      </div>
+      <div class="body">
+        <div class="industry">Retail · Georgetown</div>
+        <h3>How Survival Supermarket cut lead response time from 6 hours to 12 minutes</h3>
+        <div class="result-row">
+          <div class="result-item">
+            <div class="num">6h → 12m</div>
+            <div class="desc">Lead response time</div>
+          </div>
+          <div class="result-item">
+            <div class="num">+34%</div>
+            <div class="desc">Win rate on bids</div>
+          </div>
+          <div class="result-item">
+            <div class="num">G$2.3M</div>
+            <div class="desc">Deposited this month</div>
+          </div>
+        </div>
+        <p>"BizHubGY transformed how we handle procurement. We went from missing deadlines to winning 3 contracts in our first month. The compliance tracking alone saved us from a GRA penalty."</p>
+        <div class="author">
+          <div class="avatar">RP</div>
+          <div>
+            <div class="name">Rohan Persaud</div>
+            <div class="role">Operations Manager, Survival Supermarket</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: Stat Callouts -->
+  <div class="section-title">Stat Callouts / KPI Cards</div>
+  <div class="demo-grid">
+    <div class="label-row">
+      <span class="label-pill blue">Standard</span>
+      <span class="label-pill plum">Plum variant</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div class="stat-callout">
+        <div class="stat-icon"><span class="icon">campaign</span></div>
+        <div class="stat-body">
+          <div class="big-number">1,247</div>
+          <div class="stat-label">Active leads this week</div>
+          <div class="stat-trend up">↑ 12% from last week</div>
+        </div>
+      </div>
+      <div class="stat-callout plum-variant">
+        <div class="stat-icon"><span class="icon">payments</span></div>
+        <div class="stat-body">
+          <div class="big-number">G$4.1M</div>
+          <div class="stat-label">Value in transit today</div>
+          <div class="stat-trend up">↑ All deposits reconciled</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: Progress Bars -->
+  <div class="section-title">Progress Bars (Compliance Tracking)</div>
+  <div class="demo-grid">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div class="progress-card">
+        <div class="prog-header">
+          <span class="prog-label">GRA Tax Compliance</span>
+          <span class="prog-pct">85%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="fill blue" style="width: 85%;"></div>
+        </div>
+        <div class="prog-sub">Next filing due Aug 14, 2026</div>
+      </div>
+      <div class="progress-card">
+        <div class="prog-header">
+          <span class="prog-label">NIS Contributions</span>
+          <span class="prog-pct">62%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="fill amber" style="width: 62%;"></div>
+        </div>
+        <div class="prog-sub">3 payments outstanding</div>
+      </div>
+      <div class="progress-card">
+        <div class="prog-header">
+          <span class="prog-label">Document Vault</span>
+          <span class="prog-pct">100%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="fill green" style="width: 100%;"></div>
+        </div>
+        <div class="prog-sub">All 12 documents uploaded ✓</div>
+      </div>
+      <div class="progress-card">
+        <div class="prog-header">
+          <span class="prog-label">Local Content Cert</span>
+          <span class="prog-pct">40%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="fill plum" style="width: 40%;"></div>
+        </div>
+        <div class="prog-sub">Awaiting GRA clearance letter</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: Timeline -->
+  <div class="section-title">Timeline Stepper (Service Request Status)</div>
+  <div class="demo-grid">
+    <div class="timeline-card">
+      <div class="timeline-step">
+        <div class="step-icon">
+          <div class="dot blue"><span class="icon-xs">description</span></div>
+          <div class="line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-title">Application submitted</div>
+          <div class="step-desc">NIS Compliance Application — Gizmos & Gadgets</div>
+          <div class="step-time">Jun 8, 2026 · 10:23 AM</div>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-icon">
+          <div class="dot amber"><span class="icon-xs">hourglass_bottom</span></div>
+          <div class="line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-title">Under review</div>
+          <div class="step-desc">BizHubGY agent is reviewing documents and verifying with NIS</div>
+          <div class="step-time">Est. completion: Jun 12, 2026</div>
+        </div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-icon">
+          <div class="dot green"><span class="icon-xs">check_circle</span></div>
+          <div class="line"></div>
+        </div>
+        <div class="step-body">
+          <div class="step-title">Approved ✓</div>
+          <div class="step-desc">NIS Compliance Certificate issued. Available in your Vault.</div>
+          <div class="step-time">Jun 11, 2026 · 2:05 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: Pull Quote -->
+  <div class="section-title">Pull Quotes</div>
+  <div class="demo-grid">
+    <div class="pull-quote">
+      <div class="quote-text">"The single biggest SME financing play in Guyana's history. Zero-collateral loans up to GYD $3M."</div>
+      <div class="quote-stat">GYD $3M</div>
+      <div class="quote-source">Guyana Development Bank Bill 2026 · First reading June 5</div>
+    </div>
+  </div>
+
+  <!-- SECTION: Feature Row -->
+  <div class="section-title">Feature Highlight Rows</div>
+  <div class="demo-grid">
+    <div class="feature-row">
+      <div class="feature-visual"><span class="icon">notifications</span></div>
+      <div class="feature-text">
+        <div class="feat-label">Real-time alerts</div>
+        <h3>Never miss a deadline again</h3>
+        <p>Tender notices and contract opportunities delivered the moment they're posted — via email, WhatsApp, or in-app. Filter by sector, value, and agency.</p>
+        <a href="#" class="feat-link">Learn more <span class="icon-xs">arrow_forward</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: Pricing Spotlight -->
+  <div class="section-title">Pricing Highlight</div>
+  <div class="demo-grid">
+    <div class="pricing-spotlight">
+      <div class="ps-info">
+        <div class="ps-badge">Most popular</div>
+        <h3>Pro Plan</h3>
+        <div class="ps-features">
+          <span><span class="check" class="icon-xs">check</span> Unlimited leads</span>
+          <span><span class="check" class="icon-xs">check</span> Priority AI assistant</span>
+          <span><span class="check" class="icon-xs">check</span> Compliance services</span>
+        </div>
+      </div>
+      <div class="ps-price">
+        <div class="amount">$75</div>
+        <div class="period">/month · GYD 16,500</div>
+        <button>Upgrade →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: Notifications -->
+  <div class="section-title">Notification Cards</div>
+  <div class="demo-grid">
+    <div class="notif-card">
+      <div class="notif-icon"><span class="icon-sm">campaign</span></div>
+      <div class="notif-body">
+        <div class="notif-header">
+          <span class="notif-tag">Lead Alert</span>
+          <span class="notif-time">2 min ago</span>
+        </div>
+        <div class="notif-text"><strong>FPSO Mooring Hook-up Services</strong> — deadline Jun 10. GYD $2.4M estimated value. <a href="#" style="color: var(--primary); text-decoration: none; font-weight: 500;">View →</a></div>
+      </div>
+    </div>
+    <div class="notif-card">
+      <div class="notif-icon" style="background: var(--amber-light); color: var(--amber-dark);"><span class="icon-sm">hourglass_bottom</span></div>
+      <div class="notif-body">
+        <div class="notif-header">
+          <span class="notif-tag" style="color: var(--amber-dark);">Expiring</span>
+          <span class="notif-time">1 hour ago</span>
+        </div>
+        <div class="notif-text"><strong>GRA Tax Clearance</strong> expires in 14 days. Upload your latest filing to stay compliant.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: Email Preview -->
+  <div class="section-title">Email / Notification Templates</div>
+  <div class="demo-grid">
+    <div class="email-preview">
+      <div class="email-header">
+        <span class="icon" style="font-size: 20px;">notifications</span>
+        <div>
+          <div class="email-label">BizHubGY · Daily Brief</div>
+          <div class="email-subject">🇬🇾 Guyana Business Brief — June 11, 2026</div>
+        </div>
+      </div>
+      <div class="email-body">
+        <div class="email-greeting">Good morning, Ronson.</div>
+        <div class="email-content">
+          <strong>Top story:</strong> President Ali unveiled a new Junior Stock Exchange and GYD $3M zero-collateral SME loans at the Local Content Summit.<br><br>
+          <strong>Today's opportunities:</strong> 8 active tenders including ICT Implementation Specialist (due Jun 23) and FPSO Mooring Services (due Jun 10).<br><br>
+          <strong>Compliance alert:</strong> Your NIS contributions are due in 5 days.
+        </div>
+        <a href="#" class="email-cta">Read full brief →</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
