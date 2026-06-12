@@ -34,9 +34,9 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FF; color: 
   --plum-light: #F3E8F2;
 }
 
-.icon { font-size: 22px; line-height: 1; }
-.icon-sm { font-size: 18px; line-height: 1; }
-.icon-xs { font-size: 14px; line-height: 1; }
+.icon { font-size: 22px; line-height: 1; font-family: 'Material Symbols Outlined'; }
+.icon-sm { font-size: 18px; line-height: 1; font-family: 'Material Symbols Outlined'; }
+.icon-xs { font-size: 14px; line-height: 1; font-family: 'Material Symbols Outlined'; }
 
 .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
 
@@ -115,6 +115,11 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FF; color: 
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
+  transition: all 0.2s ease;
+}
+.hero-banner .btn-filled:hover {
+  background: #f0f2ff;
+  transform: translateY(-1px);
 }
 .hero-banner .btn-outlined {
   background: transparent;
@@ -126,6 +131,12 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FF; color: 
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
+  transition: all 0.2s ease;
+}
+.hero-banner .btn-outlined:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.7);
+  transform: translateY(-1px);
 }
 
 /* ── Hero Variant B (light) ── */
@@ -174,6 +185,23 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FF; color: 
   color: var(--primary-dark);
   font-weight: 500;
   margin-top: 4px;
+}
+
+.hero-light .btn-filled {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+.hero-light .btn-filled:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
 }
 
 /* ── Case Study Card ── */
@@ -507,6 +535,11 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FF; color: 
   align-items: center;
   gap: 4px;
   text-decoration: none;
+  transition: all 0.2s ease;
+}
+.feature-row .feature-text .feat-link:hover {
+  color: var(--primary-dark);
+  gap: 8px;
 }
 
 /* ── Pricing Highlight (single tier) ── */
@@ -551,6 +584,7 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FF; color: 
 }
 .pricing-spotlight .ps-info .ps-features span .check {
   color: var(--green);
+  font-family: 'Material Symbols Outlined';
 }
 .pricing-spotlight .ps-price {
   text-align: right;
@@ -576,6 +610,11 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FF; color: 
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
+  transition: all 0.2s ease;
+}
+.pricing-spotlight .ps-price button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
 }
 
 /* ── Notification Card ── */
@@ -672,6 +711,11 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FF; color: 
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
+  transition: all 0.2s ease;
+}
+.email-preview .email-body .email-cta:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
 }
 
 .label-row {
@@ -717,7 +761,7 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FF; color: 
         <h1>Track every dollar<br>from <span class="highlight">pickup to deposit</span></h1>
         <p>Hash-linked chain of custody with GPS, seal verification, and real-time reconciliation. Trusted by cash transport companies across Guyana.</p>
         <div class="cta-row" style="margin-top: 20px;">
-          <button class="btn-filled" style="background: var(--primary); color: white;">Try CashTrack →</button>
+          <button class="btn-filled">Try CashTrack →</button>
         </div>
       </div>
       <div class="stat-box">
@@ -910,9 +954,9 @@ body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FF; color: 
         <div class="ps-badge">Most popular</div>
         <h3>Pro Plan</h3>
         <div class="ps-features">
-          <span><span class="check" class="icon-xs">check</span> Unlimited leads</span>
-          <span><span class="check" class="icon-xs">check</span> Priority AI assistant</span>
-          <span><span class="check" class="icon-xs">check</span> Compliance services</span>
+          <span><span class="icon-xs check">check</span> Unlimited leads</span>
+          <span><span class="icon-xs check">check</span> Priority AI assistant</span>
+          <span><span class="icon-xs check">check</span> Compliance services</span>
         </div>
       </div>
       <div class="ps-price">
